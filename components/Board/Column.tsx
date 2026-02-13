@@ -75,42 +75,47 @@ export default function Column({
       : "border-green-300 bg-green-50/40";
 
   return (
-    <section
-      className="rounded-xl p-5 shadow-sm"
+  <section
+    className="rounded-xl p-5 shadow-sm"
+    style={{ background: "var(--panel)", border: "1px solid var(--border)" }}
+    onDragOver={onDragOver}
+    onDrop={onDrop}
+  >
+    <div className="flex items-start justify-between">
+      <div>
+        <h2 className="text-2xl font-extrabold" style={{ color: "var(--text)" }}>
+          {title}
+        </h2>
+        <div className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
+          {ids.length} tasks
+        </div>
+      </div>
+
+      <button
+        onClick={() => onNewInColumn(columnId)}
+        className="text-3xl leading-none opacity-80 hover:opacity-100"
+        style={{ color: "var(--muted)" }}
+        title="Add task"
+      >
+        +
+      </button>
+    </div>
+
+    <div
+      className="mt-4 rounded-lg border-2 border-dashed p-4"
       style={{
-        background: "var(--panel)",
-        border: "1px solid var(--border)",
+        borderColor:
+          columnId === "todo" ? "#3b82f6" : columnId === "inProgress" ? "#f59e0b" : "#22c55e",
+        background: "rgba(255,255,255,0.02)",
       }}
-      onDragOver={onDragOver}
-      onDrop={onDrop}
     >
-      <div className="flex items-start justify-between">
-        <div>
-          <h2 className="text-2xl font-extrabold" style={{ color: "var(--text)" }}>
-            {title}
-          </h2>
-          <div className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
-            {ids.length} tasks
-          </div>
-        </div>
-
-        <button
-          onClick={() => onNewInColumn(columnId)}
-          className="text-3xl leading-none opacity-80 hover:opacity-100"
-          style={{ color: "var(--muted)" }}
-          title="Add task"
-        >
-          +
-        </button>
+      <div className="flex flex-col gap-4">
+        {filteredIds.map((id) => (
+          <TaskCard key={id} taskId={id} columnId={columnId} onEdit={onEditTask} />
+        ))}
       </div>
+    </div>
+  </section>
+);
 
-      <div className={`mt-4 rounded-lg border-2 border-dashed p-4 ${dashed}`}>
-        <div className="flex flex-col gap-4">
-          {filteredIds.map((id) => (
-            <TaskCard key={id} taskId={id} columnId={columnId} onEdit={onEditTask} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
 }
